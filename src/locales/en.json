@@ -1,0 +1,136 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "register": "Register",
+    "tryAgain": "Try again",
+    "required": "Required field",
+    "contactAdministrator": "Please contact the Green4UKR project administrator.",
+    "close": "Close",
+    "back": "Back"
+    
+  },
+  "navigation": {
+    "home": "Home",
+    "lectures": "Lectures",
+    "admin": "Administration",
+    "knowledgeHub": "Knowledge Hub"
+  },
+  
+    "admin": {
+  "title": "Administration",
+  "navigation": {
+    "title": "Management",
+    "overview": "Overview",
+    "participants": "Participants",
+    "lectures": "Lectures",
+    "statistics": "Statistics",
+    "backToHub": "Back to Knowledge Hub"
+  },
+  "dashboard": {
+    "description": "Green4UKR Knowledge Hub management",
+    "totalParticipants": "Total participants",
+    "pendingParticipants": "Pending approval",
+    "approvedParticipants": "Approved participants",
+    "organisations": "Organisations",
+    "cities": "Cities",
+    "registrationRequests": "Registration requests",
+    "manageParticipants": "Manage participants",
+    "noPendingRequests": "No pending registration requests."
+  },
+  "participants": {
+    "fullName": "Full name",
+    "email": "Email",
+    "organisation": "Organisation",
+    "department": "Department / Unit",
+    "city": "City",
+    "country": "Country",
+    "status": "Status",
+    "actions": "Actions",
+    "approve": "Approve",
+    "refresh": "Refresh",
+    "empty": "No registered participants."
+  },
+  "status": {
+    "pending": "Pending approval",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "blocked": "Blocked"
+  },
+  "errors": {
+    "accessDenied": "Administrator access required.",
+    "loadParticipants": "Unable to load participants.",
+    "approveParticipant": "Unable to approve the participant."
+  },
+  "comingSoon": "This section is under development."
+},
+
+  "auth": {
+    "fields": {
+    "fullName": "Full name",
+    "email": "Email address",
+    "organisation": "Organisation",
+    "department": "Department / Unit",
+    "city": "City",
+    "country": "Country",
+    "code": "Verification code"
+    },
+    "modal": {
+    "title": "Access to learning materials",
+    "description": "Please sign in or register to watch lectures and download presentations from the Green4UKR Knowledge Hub."
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Enter your registered email address to access the Green4UKR Knowledge Hub.",
+      "sendCode": "Send access code",
+      "changeEmail": "Change email"
+    },
+    "register": {
+    "title": "Registration",
+    "description": "Register to access the Green4UKR Knowledge Hub.",
+    "submit": "Register",
+    "confirmation": {
+        "title": "Check your email",
+        "description": "We have sent a confirmation link to your email address:",
+        "instructions": "Please follow the link to confirm your email address and complete your registration.",
+        "approvalTitle": "Administrator approval",
+        "approvalDescription": "Once your email address is confirmed, your registration will be reviewed by the project administrator. You will be able to access the learning materials after approval.",
+        "spam": "If you have not received the email, please check your spam folder."
+    }
+    },
+    "verification": {
+      "title": "Verify your email",
+      "description": "Enter the six-digit verification code sent to {{email}}.",
+      "submit": "Verify email",
+      "sending": "Sending code...",
+      "verifying": "Verifying...",
+      "success": "Email verified"
+    },
+    "pending": {
+      "status": "Pending approval",
+      "title": "Registration submitted",
+      "welcome": "Thank you for registering with the Green4UKR Knowledge Hub.",
+      "description": "Your email address has been verified. Your registration is now awaiting administrator approval.",
+      "access": "Access to lectures and learning materials will be available once your registration has been approved.",
+      "checkStatus": "Check registration status"
+    },
+    "restricted": {
+      "title": "Access restricted",
+      "description": "Your registration has not been approved."
+    },
+    "profileUnavailable": {
+      "title": "Profile unavailable",
+      "description": "Your profile could not be loaded."
+    },
+    "errors": {
+      "registration": "Registration failed.",
+      "sendCode": "Unable to send access code.",
+      "verification": "Verification failed.",
+      "session": "Unable to create session.",
+      "signOut": "Unable to sign out.",
+      "profile": "Unable to load user profile."
+    }
+    
+  }
+}

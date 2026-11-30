@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme static {
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+
+  --color-brand-dark: #123d3c;
+  --color-brand-text: #173b39;
+  --color-brand-primary: #17644e;
+  --color-brand-accent: #377b67;
+  --color-brand-muted: #607a75;
+  --color-brand-light: #d4e7e2;
+  --color-brand-border: #dbe7e4;
+  --color-brand-soft: #eaf3ef;
+  --color-brand-background: #f5f8f8;
+
+  --container-platform: 1320px;
+}
+
+@layer base {
+  body {
+    @apply m-0 min-w-[320px] min-h-screen
+           bg-brand-background text-brand-text
+           font-sans antialiased;
+  }
+
+  #root {
+    @apply flex min-h-screen flex-col;
+  }
+
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+}

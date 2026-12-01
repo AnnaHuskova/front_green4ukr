@@ -1,4 +1,29 @@
 {
+    "header": {
+    "cooperation": "Austria–Ukraine municipal cooperation",
+    "title": "Lectures & Learning Materials",
+    "description": "Explore expert lectures, practical knowledge and downloadable presentations on urban green spaces, climate resilience and sustainable municipal planning."
+  },
+  "catalogue": {
+    "label": "Learning library",
+    "title": "Project lectures",
+    "description": "Watch a lecture and access the speaker's presentation in one place.",
+    "count_one": "{{count}} lecture",
+    "count_other": "{{count}} lectures",
+    "empty": "No lectures match these filters."
+  },
+  "footer": {
+    "description": "Strategic urban green space development and climate resilience in Ukrainian municipalities.",
+    "programme": "Implemented within the Municipal Exchange Fund Austria–Ukraine (A4U).",
+    "partners": "Project partners include the City of Graz and the City of Vinnytsia."
+  },
+  "session": {
+    "title": "Session expiring",
+    "description": "You have been inactive for a while. Your session will end automatically.",
+    "continue": "Stay signed in",
+    "seconds": "{{count}}s"
+  },
+  
   "common": {
     "loading": "Loading...",
     "signIn": "Sign in",

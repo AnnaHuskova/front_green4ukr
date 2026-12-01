@@ -1,13 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
-import type { Lecture } from '../../types/lecture'
+import type { LectureCatalogueItem as Lecture } from '../../types/lecture'
 
 interface VideoModalProps {
+  videoUrl: string
   lecture: Lecture | null
   onClose: () => void
 }
 
 export default function VideoModal({
+  videoUrl,
   lecture,
   onClose,
 }: VideoModalProps) {
@@ -65,11 +67,11 @@ export default function VideoModal({
 
             <div className="grid aspect-video place-items-center overflow-hidden rounded-[10px] bg-brand-dark text-center text-white">
 
-              {lecture.video ? (
+              {videoUrl ? (
                 <video
-                  key={lecture.video}
+                  key={videoUrl}
                   className="h-full w-full object-contain"
-                  src={lecture.video}
+                  src={videoUrl}
                   controls
                   playsInline
                   preload="metadata"

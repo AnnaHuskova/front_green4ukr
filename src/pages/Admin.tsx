@@ -1,3 +1,5 @@
+import LecturesManager from '../components/admin/LecturesManager'
+
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -163,17 +165,7 @@ export default function Admin({ onExit }: AdminProps) {
             </div>
           )}
 
-          {activeSection === 'lectures' && (
-            <div className="rounded-xl border border-[#dce5e3] bg-white p-6">
-              <h1 className="text-xl font-bold text-[#123d3c]">
-                {t('admin.navigation.lectures')}
-              </h1>
-
-              <p className="mt-3 text-gray-500">
-                {t('admin.comingSoon')}
-              </p>
-            </div>
-          )}
+          {activeSection === 'lectures' && <LecturesManager />}
 
           {activeSection === 'statistics' && (
             <div className="rounded-xl border border-[#dce5e3] bg-white p-6">

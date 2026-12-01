@@ -1,5 +1,5 @@
 import { Play, Download } from 'lucide-react'
-import type { Lecture } from '../../types/lecture'
+import type { LectureCatalogueItem as Lecture } from '../../types/lecture'
 
 interface LectureCardProps {
   lecture: Lecture
@@ -39,6 +39,7 @@ export default function LectureCard({
         <button
           type="button"
           className="relative z-10 grid size-[58px] place-items-center rounded-full bg-white/95 pl-1 text-brand-primary transition-transform hover:scale-105"
+          disabled={!lecture.has_video}
           onClick={() => onWatch(lecture)}
           aria-label={`Watch ${lecture.title}`}
         >
@@ -64,7 +65,7 @@ export default function LectureCard({
         </p>
 
         <p className="mb-3 text-xs text-[#748985]">
-          {lecture.organisation}
+          {lecture.speaker_position && `${lecture.speaker_position} · `}{lecture.organisation}
         </p>
 
         <p className="mb-[18px] flex-1 text-[13px] leading-[1.55] text-[#607773]">
@@ -78,7 +79,8 @@ export default function LectureCard({
           <button
             type="button"
             className={`${buttonClass} border-brand-primary bg-brand-primary text-white hover:bg-[#10523f]`}
-            onClick={() => onWatch(lecture)}
+            disabled={!lecture.has_video}
+          onClick={() => onWatch(lecture)}
           >
             <Play size={15} fill="currentColor" />
             Watch lecture
@@ -87,7 +89,8 @@ export default function LectureCard({
          <button
             type="button"
             className={`${buttonClass} border-[#bdd0cc] bg-white text-brand-primary hover:bg-brand-soft`}
-            onClick={() => onDownload(lecture)}
+            disabled={!lecture.has_presentation}
+          onClick={() => onDownload(lecture)}
             >
             <Download size={15} />
             Presentation

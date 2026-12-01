@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import LectureCard from '../components/lectures/LectureCard'
 import LectureFilters from '../components/lectures/LectureFilters'
@@ -7,11 +8,28 @@ import AuthModal from '../components/auth/AuthModal'
 
 import { useAuth } from '../contexts/AuthContext'
 
-import { lectures } from '../data/lectures'
-import type { Lecture } from '../types/lecture'
+import {
+  getCatalogue,
+  materialUrl,
+} from '../services/lecture.service'
 
-export default function Lectures() {
+import type {
+  LectureCatalogueItem as Lecture,
+} from '../types/lecture'
+
+interface LecturesProps {
+  signInRequest?: number
+}
+
+export default function Lectures({
+  signInRequest = 0,
+}: LecturesProps) {
+  const { t } = useTranslation()
   const { isApproved, loading } = useAuth()
+
+  const [lectures, setLectures] = useState<Lecture[]>([])
+  const [catalogueError, setCatalogueError] = useState('')
+  const [videoUrl, setVideoUrl] = useState('')
 
   const [search, setSearch] = useState('')
   const [topic, setTopic] = useState('all')
@@ -27,13 +45,61 @@ export default function Lectures() {
     lecture: Lecture
   } | null>(null)
 
+  useEffect(() => {
+    void getCatalogue()
+      .then(setLectures)
+      .catch(e => setCatalogueError(String(e.message || e)))
+  }, [])
+
+  useEffect(() => {
+    if (signInRequest === 0) return
+
+    setPendingAction(null)
+    setAuthModalOpen(true)
+  }, [signInRequest])
+
+  useEffect(() => {
+    if (!isApproved) {
+      setSelectedLecture(null)
+      setVideoUrl('')
+    }
+  }, [isApproved])
+
+  async function openVideo(lecture: Lecture) {
+    try {
+      setVideoUrl(await materialUrl(lecture.id, 'video'))
+      setSelectedLecture(lecture)
+    } catch (e) {
+      setCatalogueError(String(e))
+    }
+  }
+
+  async function downloadPresentation(lecture: Lecture) {
+    if (!lecture.has_presentation) return
+
+    try {
+      const url = await materialUrl(
+        lecture.id,
+        'presentation'
+      )
+
+      window.location.assign(url)
+    } catch (e) {
+      setCatalogueError(String(e))
+    }
+  }
+
   const topics = [
-    ...new Set(lectures.map((lecture) => lecture.topic)),
+    ...new Set(
+      lectures
+        .map(lecture => lecture.topic)
+        .filter((value): value is string => Boolean(value))
+    ),
   ].sort()
 
   const query = search.trim().toLowerCase()
 
-  const filteredLectures = lectures.filter((lecture) => {
+  const filteredLectures = lectures.filter(lecture => {
     const matchesTopic =
       topic === 'all' || lecture.topic === topic
 
@@ -56,24 +122,9 @@ export default function Lectures() {
     setTopic('all')
   }
 
-  function downloadPresentation(lecture: Lecture) {
-    if (!lecture.presentation) return
-
-    const link = document.createElement('a')
-
-    link.href = lecture.presentation
-    link.download = ''
-    link.target = '_blank'
-    link.rel = 'noopener noreferrer'
-
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-  }
-
   function handleWatch(lecture: Lecture) {
     if (!loading && isApproved) {
-      setSelectedLecture(lecture)
+      void openVideo(lecture)
       return
     }
 
@@ -85,19 +136,19 @@ export default function Lectures() {
     setAuthModalOpen(true)
   }
 
-    function handleDownload(lecture: Lecture) {
+  function handleDownload(lecture: Lecture) {
     if (!loading && isApproved) {
-        downloadPresentation(lecture)
-        return
+      void downloadPresentation(lecture)
+      return
     }
 
     setPendingAction({
-        type: 'download',
-        lecture,
+      type: 'download',
+      lecture,
     })
 
     setAuthModalOpen(true)
-    }
+  }
 
   function handleAuthModalClose() {
     setAuthModalOpen(false)
@@ -105,54 +156,51 @@ export default function Lectures() {
   }
 
   useEffect(() => {
-    if (loading || !isApproved || !pendingAction) return
+    if (loading || !isApproved || !authModalOpen) return
 
     setAuthModalOpen(false)
     setPendingAction(null)
 
-    if (pendingAction.type === 'watch') {
-      setSelectedLecture(pendingAction.lecture)
+    if (pendingAction?.type === 'watch') {
+      void openVideo(pendingAction.lecture)
     }
 
-    if (pendingAction.type === 'download') {
-      downloadPresentation(pendingAction.lecture)
+    if (pendingAction?.type === 'download') {
+      void downloadPresentation(pendingAction.lecture)
     }
-  }, [loading, isApproved, pendingAction])
+  }, [
+    loading,
+    isApproved,
+    authModalOpen,
+    pendingAction,
+  ])
 
   return (
     <section className="mx-auto w-full max-w-platform p-7 max-[650px]:p-[18px]">
 
-      {/* Introduction */}
-
       <section className="mb-[22px] flex items-end justify-between gap-5 max-[650px]:flex-col max-[650px]:items-start">
 
         <div>
-
           <div className="text-xs font-extrabold uppercase tracking-[0.09em] text-brand-accent">
-            Learning library
+            {t('catalogue.label')}
           </div>
 
           <h2 className="my-[6px] text-[25px] font-bold">
-            Project lectures
+            {t('catalogue.title')}
           </h2>
 
           <p className="text-sm text-brand-muted">
-            Watch a lecture and access the speaker's
-            presentation in one place.
+            {t('catalogue.description')}
           </p>
-
         </div>
 
         <span className="shrink-0 text-[13px] text-[#5e7973]">
-          {filteredLectures.length}{' '}
-          {filteredLectures.length === 1
-            ? 'lecture'
-            : 'lectures'}
+          {t('catalogue.count', {
+            count: filteredLectures.length,
+          })}
         </span>
 
       </section>
-
-      {/* Search and filters */}
 
       <LectureFilters
         search={search}
@@ -163,14 +211,12 @@ export default function Lectures() {
         onReset={resetFilters}
       />
 
-      {/* Lecture grid */}
-
       <section
         className="grid grid-cols-3 gap-[18px] max-[1000px]:grid-cols-2 max-[650px]:grid-cols-1"
         aria-live="polite"
       >
         {filteredLectures.length > 0 ? (
-          filteredLectures.map((lecture) => (
+          filteredLectures.map(lecture => (
             <LectureCard
               key={lecture.id}
               lecture={lecture}
@@ -180,37 +226,33 @@ export default function Lectures() {
           ))
         ) : (
           <div className="col-span-full rounded-[14px] border border-brand-border bg-white p-[45px] text-center text-brand-muted">
-            No lectures match these filters.
+            {t('catalogue.empty')}
           </div>
         )}
       </section>
 
-      {/* Prototype notice */}
-
-      <div className="mt-7 rounded-[5px] border-l-[3px] border-[#4c9473] bg-brand-soft px-[18px] py-[15px] text-[13px] leading-[1.65] text-[#365c52]">
-
-        <strong>Prototype / content pending.</strong>
-        {' '}
-        The lecture cards demonstrate the page layout.
-        Speaker names, video links and presentation
-        files have not yet been provided.
-        Download buttons become active when the
-        corresponding files are added.
-
-      </div>
-
-      {/* Authentication modal */}
+      {catalogueError && (
+        <p role="alert" className="text-red-700">
+          {catalogueError}
+        </p>
+      )}
 
       <AuthModal
         open={authModalOpen}
         onClose={handleAuthModalClose}
       />
 
-      {/* Video modal */}
-
       <VideoModal
-        lecture={!loading && isApproved ? selectedLecture : null}
-        onClose={() => setSelectedLecture(null)}
+        videoUrl={isApproved ? videoUrl : ''}
+        lecture={
+          !loading && isApproved
+            ? selectedLecture
+            : null
+        }
+        onClose={() => {
+          setSelectedLecture(null)
+          setVideoUrl('')
+        }}
       />
 
     </section>

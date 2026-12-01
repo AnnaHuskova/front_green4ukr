@@ -1,15 +1,28 @@
 import { useTranslation } from 'react-i18next'
+import { LogIn, LogOut } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
+import LanguageSwitcher from '../common/LanguageSwitcher'
 
 interface HeaderProps {
   onOpenAdmin: () => void
+  onSignIn: () => void
 }
 
 export default function Header({
   onOpenAdmin,
+  onSignIn,
 }: HeaderProps) {
   const { t } = useTranslation()
-  const { isAdmin } = useAuth()
+
+  const {
+    isAdmin,
+    isAuthenticated,
+    loading,
+    signOut,
+  } = useAuth()
+
+  const buttonClass =
+    'inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10'
 
   return (
     <header className="bg-brand-dark text-white">
@@ -27,34 +40,60 @@ export default function Header({
 
           <div className="min-w-0 text-xs text-[#c5dcd5]">
             <div className="font-bold uppercase tracking-[0.08em]">
-              Green4UKR · Knowledge Hub
+              Green4UKR · {t('navigation.knowledgeHub')}
             </div>
 
             <div className="mt-1">
-              Austria–Ukraine municipal cooperation
+              {t('header.cooperation')}
             </div>
           </div>
 
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={onOpenAdmin}
-              className="ml-auto rounded-lg border border-white/30 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              {t('admin.title')}
-            </button>
-          )}
+          <div className="ml-auto flex flex-wrap items-center gap-2 max-[650px]:ml-0 max-[650px]:w-full">
+
+            <LanguageSwitcher />
+
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={onOpenAdmin}
+                className={buttonClass}
+              >
+                {t('admin.title')}
+              </button>
+            )}
+
+            {!loading && (
+              isAuthenticated ? (
+                <button
+                  type="button"
+                  onClick={() => void signOut().catch(console.error)}
+                  className={buttonClass}
+                >
+                  <LogOut size={16} />
+                  {t('common.signOut')}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onSignIn}
+                  className={`${buttonClass} bg-brand-primary`}
+                >
+                  <LogIn size={16} />
+                  {t('common.signIn')}
+                </button>
+              )
+            )}
+
+          </div>
 
         </div>
 
         <h1 className="mt-[27px] mb-[10px] text-[clamp(28px,4vw,46px)] leading-[1.12] font-bold tracking-[-0.03em]">
-          Lectures & Learning Materials
+          {t('header.title')}
         </h1>
 
         <p className="max-w-[720px] leading-[1.6] text-brand-light">
-          Explore expert lectures, practical knowledge and
-          downloadable presentations on urban green spaces,
-          climate resilience and sustainable municipal planning.
+          {t('header.description')}
         </p>
 
       </div>

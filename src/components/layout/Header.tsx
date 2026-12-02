@@ -4,11 +4,13 @@ import { useAuth } from '../../contexts/AuthContext'
 import LanguageSwitcher from '../common/LanguageSwitcher'
 
 interface HeaderProps {
+  showLectures: boolean
   onOpenAdmin: () => void
   onSignIn: () => void
 }
 
 export default function Header({
+  showLectures,
   onOpenAdmin,
   onSignIn,
 }: HeaderProps) {
@@ -26,7 +28,7 @@ export default function Header({
 
   return (
     <header className="bg-brand-dark text-white">
-      <div className="mx-auto max-w-platform px-7 pt-[25px] pb-[37px] max-[650px]:px-[18px] max-[650px]:pt-[22px] max-[650px]:pb-8">
+      <div className="mx-auto max-w-platform px-7 pt-[25px] pb-[37px] max-[650px]:px-[18px] max-[650px]:pt-[22px] max-[650px]:pb-5">
 
         <div className="flex flex-wrap items-center gap-5 max-[650px]:gap-3">
 
@@ -48,7 +50,7 @@ export default function Header({
             </div>
           </div>
 
-          <div className="ml-auto flex flex-wrap items-center gap-2 max-[650px]:ml-0 max-[650px]:w-full">
+          <div className="ml-auto flex flex-wrap items-center gap-2 max-[650px]:ml-0 max-[650px]:w-full max-[650px]:justify-between">
 
             <LanguageSwitcher />
 
@@ -88,6 +90,16 @@ export default function Header({
 
         </div>
 
+        <nav aria-label={t('home.navigationLabel')} className="mt-5 flex flex-wrap gap-2 [&>a]:min-h-11">
+          <a href="#home" aria-current={!showLectures ? 'page' : undefined} className={`${buttonClass} aria-[current=page]:bg-brand-primary`}>
+            {t('home.navigationHome')}
+          </a>
+          <a href="#lectures" aria-current={showLectures ? 'page' : undefined} className={`${buttonClass} aria-[current=page]:bg-brand-primary`}>
+            {t('navigation.knowledgeHub')}
+          </a>
+        </nav>
+
+        {showLectures && <>
         <h1 className="mt-[27px] mb-[10px] text-[clamp(28px,4vw,46px)] leading-[1.12] font-bold tracking-[-0.03em]">
           {t('header.title')}
         </h1>
@@ -95,6 +107,7 @@ export default function Header({
         <p className="max-w-[720px] leading-[1.6] text-brand-light">
           {t('header.description')}
         </p>
+        </>}
 
       </div>
     </header>

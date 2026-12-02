@@ -5,7 +5,6 @@ export async function getParticipants(): Promise<Profile[]> {
   const { data, error } = await supabase
     .from('profiles')
     .select('*')
-    .eq('role', 'participant')
     .order('created_at', { ascending: false })
 
   if (error) throw error

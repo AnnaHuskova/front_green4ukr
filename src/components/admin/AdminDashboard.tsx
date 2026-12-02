@@ -12,47 +12,42 @@ export default function AdminDashboard({
 }: AdminDashboardProps) {
   const { t } = useTranslation()
 
-  const pending = participants.filter(
-    (participant) => participant.status === 'pending'
+  const regularParticipants = participants.filter(
+    participant => participant.role === 'participant'
   )
 
-  const approved = participants.filter(
-    (participant) => participant.status === 'approved'
+  const administrators = participants.filter(
+    participant => participant.role === 'admin'
+  )
+
+  const pending = regularParticipants.filter(
+    participant => participant.status === 'pending'
+  )
+
+  const approved = regularParticipants.filter(
+    participant => participant.status === 'approved'
   )
 
   const organisations = new Set(
     participants
-      .map((participant) => participant.organisation.trim())
+      .map(participant => participant.organisation.trim())
       .filter(Boolean)
   )
 
   const cities = new Set(
     participants
-      .map((participant) => participant.city.trim())
+      .map(participant => participant.city.trim())
       .filter(Boolean)
   )
 
   const indicators = [
-    {
-      key: 'totalParticipants',
-      value: participants.length,
-    },
-    {
-      key: 'pendingParticipants',
-      value: pending.length,
-    },
-    {
-      key: 'approvedParticipants',
-      value: approved.length,
-    },
-    {
-      key: 'organisations',
-      value: organisations.size,
-    },
-    {
-      key: 'cities',
-      value: cities.size,
-    },
+    { key: 'totalUsers', value: participants.length },
+    { key: 'administrators', value: administrators.length },
+    { key: 'totalParticipants', value: regularParticipants.length },
+    { key: 'pendingParticipants', value: pending.length },
+    { key: 'approvedParticipants', value: approved.length },
+    { key: 'organisations', value: organisations.size },
+    { key: 'cities', value: cities.size },
   ]
 
   return (
@@ -61,14 +56,13 @@ export default function AdminDashboard({
         <h1 className="text-2xl font-bold text-[#123d3c]">
           {t('admin.navigation.overview')}
         </h1>
-
         <p className="mt-2 text-sm text-gray-500">
           {t('admin.dashboard.description')}
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-5">
-        {indicators.map((indicator) => (
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        {indicators.map(indicator => (
           <div
             key={indicator.key}
             className="rounded-xl border border-[#dce5e3] bg-white p-5"
@@ -76,7 +70,6 @@ export default function AdminDashboard({
             <p className="text-sm text-gray-500">
               {t(`admin.dashboard.${indicator.key}`)}
             </p>
-
             <p className="mt-3 text-3xl font-bold text-[#17644e]">
               {indicator.value}
             </p>
@@ -89,7 +82,6 @@ export default function AdminDashboard({
           <h2 className="text-lg font-semibold text-[#123d3c]">
             {t('admin.dashboard.registrationRequests')}
           </h2>
-
           <button
             type="button"
             onClick={onOpenParticipants}
@@ -105,7 +97,7 @@ export default function AdminDashboard({
           </p>
         ) : (
           <div className="divide-y divide-[#dce5e3]">
-            {pending.map((participant) => (
+            {pending.map(participant => (
               <div
                 key={participant.id}
                 className="flex flex-wrap items-center justify-between gap-4 py-4"
@@ -114,19 +106,14 @@ export default function AdminDashboard({
                   <p className="font-medium text-[#123d3c]">
                     {participant.full_name}
                   </p>
-
                   <p className="mt-1 text-sm text-gray-500">
                     {participant.email}
                   </p>
-
                   <p className="mt-1 text-sm text-gray-500">
                     {participant.organisation}
-                    {participant.city
-                      ? ` · ${participant.city}`
-                      : ''}
+                    {participant.city ? ` · ${participant.city}` : ''}
                   </p>
                 </div>
-
                 <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
                   {t('admin.status.pending')}
                 </span>

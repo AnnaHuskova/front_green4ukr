@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import LectureCard from '../components/lectures/LectureCard'
 import LectureFilters from '../components/lectures/LectureFilters'
 import VideoModal from '../components/lectures/VideoModal'
+import PresentationModal from '../components/lectures/PresentationModal'
 import AuthModal from '../components/auth/AuthModal'
 
 import { useAuth } from '../contexts/AuthContext'
@@ -30,6 +31,7 @@ export default function Lectures({
   const [lectures, setLectures] = useState<Lecture[]>([])
   const [catalogueError, setCatalogueError] = useState('')
   const [videoUrl, setVideoUrl] = useState('')
+  const [presentation, setPresentation] = useState<{ title: string; url: string } | null>(null)
 
   const [search, setSearch] = useState('')
   const [topic, setTopic] = useState('all')
@@ -41,7 +43,7 @@ export default function Lectures({
     useState(false)
 
   const [pendingAction, setPendingAction] = useState<{
-    type: 'watch' | 'download'
+    type: 'watch' | 'presentation'
     lecture: Lecture
   } | null>(null)
 
@@ -62,6 +64,7 @@ export default function Lectures({
     if (!isApproved) {
       setSelectedLecture(null)
       setVideoUrl('')
+      setPresentation(null)
     }
   }, [isApproved])
 
@@ -74,7 +77,7 @@ export default function Lectures({
     }
   }
 
-  async function downloadPresentation(lecture: Lecture) {
+  async function openPresentation(lecture: Lecture) {
     if (!lecture.has_presentation) return
 
     try {
@@ -83,7 +86,7 @@ export default function Lectures({
         'presentation'
       )
 
-      window.location.assign(url)
+      setPresentation({ title: lecture.title, url })
     } catch (e) {
       setCatalogueError(String(e))
     }
@@ -136,14 +139,14 @@ export default function Lectures({
     setAuthModalOpen(true)
   }
 
-  function handleDownload(lecture: Lecture) {
+  function handlePresentation(lecture: Lecture) {
     if (!loading && isApproved) {
-      void downloadPresentation(lecture)
+      void openPresentation(lecture)
       return
     }
 
     setPendingAction({
-      type: 'download',
+      type: 'presentation',
       lecture,
     })
 
@@ -165,8 +168,8 @@ export default function Lectures({
       void openVideo(pendingAction.lecture)
     }
 
-    if (pendingAction?.type === 'download') {
-      void downloadPresentation(pendingAction.lecture)
+    if (pendingAction?.type === 'presentation') {
+      void openPresentation(pendingAction.lecture)
     }
   }, [
     loading,
@@ -221,7 +224,7 @@ export default function Lectures({
               key={lecture.id}
               lecture={lecture}
               onWatch={handleWatch}
-              onDownload={handleDownload}
+              onPresentation={handlePresentation}
             />
           ))
         ) : (
@@ -241,6 +244,15 @@ export default function Lectures({
         open={authModalOpen}
         onClose={handleAuthModalClose}
       />
+
+      {!loading && isApproved && presentation && (
+        <PresentationModal
+          key={presentation.url}
+          title={presentation.title}
+          url={presentation.url}
+          onClose={() => setPresentation(null)}
+        />
+      )}
 
       <VideoModal
         videoUrl={isApproved ? videoUrl : ''}

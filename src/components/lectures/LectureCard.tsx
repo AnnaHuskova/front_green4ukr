@@ -1,10 +1,10 @@
-import { Play, Download } from 'lucide-react'
+import { Play, FileText } from 'lucide-react'
 import type { LectureCatalogueItem as Lecture } from '../../types/lecture'
 
 interface LectureCardProps {
   lecture: Lecture
   onWatch: (lecture: Lecture) => void
-  onDownload: (lecture: Lecture) => void
+  onPresentation: (lecture: Lecture) => void
 }
 
 const buttonClass =
@@ -13,7 +13,7 @@ const buttonClass =
 export default function LectureCard({
   lecture,
   onWatch,
-  onDownload,
+  onPresentation,
 }: LectureCardProps) {
   return (
     <article className="flex flex-col overflow-hidden rounded-[14px] border border-brand-border bg-white shadow-[0_3px_13px_#123d3c09]">
@@ -90,9 +90,9 @@ export default function LectureCard({
             type="button"
             className={`${buttonClass} border-[#bdd0cc] bg-white text-brand-primary hover:bg-brand-soft`}
             disabled={!lecture.has_presentation}
-          onClick={() => onDownload(lecture)}
+          onClick={() => onPresentation(lecture)}
             >
-            <Download size={15} />
+            <FileText size={15} />
             Presentation
         </button>
 

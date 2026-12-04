@@ -81,13 +81,19 @@ export default function Home() {
   }, [eventOpen])
 
   const descriptionParts = t('home.description').split('Green4UKR')
+  const projectAreas = t('home.projectAreas', { returnObjects: true }) as string[]
 
   return (
     <div className="mx-auto max-w-platform space-y-8 px-4 py-5 sm:space-y-10 sm:px-7 sm:py-8">
       <section className="rounded-[14px] border border-brand-border bg-[#e8f2ee] px-4 py-6 text-brand-dark sm:px-10 sm:py-8">
         <h1 className="mb-3 text-[clamp(28px,4vw,46px)] font-bold">Green4UKR</h1>
-        <h2 className="mb-3 text-xl font-semibold text-brand-primary">{t('home.cooperation')}</h2>
+        <h2 className="mb-3 text-xl font-semibold text-brand-primary">{t('home.projectSubtitle')}</h2>
         <p className="w-full text-base leading-relaxed sm:text-xl">{descriptionParts[0]}<strong>Green4UKR</strong>{descriptionParts[1]}</p>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed sm:text-lg">
+          {projectAreas.map(goal => <li key={goal}>{goal}</li>)}
+        </ul>
+        <p className="mt-4 text-base leading-relaxed sm:text-lg">{t('home.projectValues')}</p>
+        <p className="mt-4 text-base leading-relaxed sm:text-lg">{t('home.projectIntegration')}</p>
         <a href="#lectures" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-dark px-4 py-2 font-semibold text-white hover:bg-brand-primary">
           {t('home.library')} <ArrowRight size={17} aria-hidden="true" />
         </a>
@@ -128,21 +134,6 @@ export default function Home() {
           </div>
         </div>
         <p className="mt-2 text-xs text-brand-muted">Natural Earth · World Atlas</p>
-      </section>
-
-      <section>
-        <h2 className={heading}>{t('home.greetings')}</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {[cities[0], cities[1]].map((city, index) => (
-            <article key={city.en} className={panel}>
-              <h3 className="font-semibold">{t(`home.cityNames.${index}`)}</h3>
-              {homeImage('deputy-' + city.en.toLowerCase()) && (
-                <img src={homeImage('deputy-' + city.en.toLowerCase())} alt="" className="mt-3 size-24 rounded-lg object-cover" />
-              )}
-              <p className="mt-2 text-sm text-brand-muted">{t('home.greetingPending')}</p>
-            </article>
-          ))}
-        </div>
       </section>
 
       <section>

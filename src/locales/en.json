@@ -202,6 +202,49 @@
     "eventPhoto": "{{title}} — photo {{number}}",
     "materials": "Workshop materials",
     "partners": "Project partners",
+    "partnerWebsite": "Official website",
+    "partnerDetails": {
+      "graz": {
+        "name": "City of Graz",
+        "unit": "Project Lead",
+        "description": ""
+      },
+      "vinnytsia": {
+        "name": "City of Vinnytsia",
+        "unit": "Main Ukrainian Project Partner",
+        "description": ""
+      },
+      "vienna": {
+        "name": "City of Vienna",
+        "unit": "Department of Urban Development and Urban Planning (MA 18)",
+        "description": "The Green and Open Space Planning Unit is responsible within the department for all overarching matters relating to green space."
+      },
+      "stPoelten": {
+        "name": "City of St. Pölten",
+        "unit": "Sustainability, Environment & Energy Division",
+        "description": ""
+      },
+      "aeeIntec": {
+        "name": "AEE INTEC",
+        "unit": "",
+        "description": "Know-how, experience, expertise and insights in the areas of strategic green space development, green spaces as climate resilience measures, ecosystem services of urban green spaces, building greening and geodata-based planning of blue-green infrastructure."
+      },
+      "ait": {
+        "name": "AIT Austrian Institute of Technology GmbH",
+        "unit": "Center for Innovation Systems & Policy",
+        "description": "Capacity building for public authorities to accelerate urban transitions towards climate neutrality, implementation of EU Cities Mission goals in complex national multi-level governance systems, strengthening climate governance in cities and peer exchange among urban practitioners."
+      },
+      "gruenstattgrau": {
+        "name": "GRÜNSTATTGRAU",
+        "unit": "Forschungs- und Innovations-GmbH",
+        "description": "Holistic competence centre for building greening: it gives impulses and networks people, innovative products and projects, provides know-how as well as analyses for practice and accompanies urban participatory strategies up to implementation."
+      },
+      "stadtlabor": {
+        "name": "StadtLABOR",
+        "unit": "Innovationen für urbane Lebensqualität GmbH",
+        "description": "Innovation Lab for Sustainable and Collaborative Urban Development. We are exploring ways to ensure that climate protection, resource conservation and innovation are given greater consideration in construction projects and in the development of sites, neighbourhoods and districts."
+      }
+    },
     "contacts": "Project contacts",
     "lead": "Project Lead · City of Graz",
     "expertName": "Anna Huskova",

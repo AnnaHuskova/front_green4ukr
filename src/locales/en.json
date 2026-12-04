@@ -12,32 +12,16 @@
     "count_other": "{{count}} lectures",
     "empty": "No lectures match these filters."
   },
-  "footer": {
-    "description": "Strategic urban green space development and climate resilience in Ukrainian cities.",
-    "programme": "Implemented within the Municipal Exchange Fund Austria–Ukraine (A4U).",
-    "partners": "Project partners include the City of Graz and the City of Vinnytsia."
-  },
-  "session": {
-    "title": "Session expiring",
-    "description": "You have been inactive for a while. Your session will end automatically.",
-    "continue": "Stay signed in",
-    "seconds": "{{count}}s"
-  },
   "common": {
     "loading": "Loading...",
     "signIn": "Sign in",
     "signOut": "Sign out",
     "register": "Register",
     "tryAgain": "Try again",
-    "required": "Required field",
-    "contactAdministrator": "Please contact the Green4UKR project administrator.",
     "close": "Close",
     "back": "Back"
   },
   "navigation": {
-    "home": "Home",
-    "lectures": "Lectures",
-    "admin": "Administration",
     "knowledgeHub": "Knowledge Hub"
   },
   "admin": {
@@ -134,7 +118,6 @@
     "verification": {
       "title": "Verify your email",
       "description": "Enter the six-digit verification code sent to {{email}}.",
-      "submit": "Verify email",
       "sending": "Sending code...",
       "verifying": "Verifying...",
       "success": "Email verified"
@@ -159,23 +142,39 @@
       "registration": "Registration failed.",
       "sendCode": "Unable to send access code.",
       "verification": "Verification failed.",
-      "session": "Unable to create session.",
       "signOut": "Unable to sign out.",
       "profile": "Unable to load user profile."
     }
   },
   "home": {
-    "cooperation": "Austria–Ukraine municipal cooperation",
+    "navigationHome": "Home",
+    "navigationLabel": "Main navigation",
+    "projectSubtitle": "Austria–Ukraine municipal cooperation for urban climate resilience",
     "description": "Funded through A4U, Green4UKR links the City of Graz with the City of Vinnytsia, the project’s main partner in Ukraine. Graz works with the municipal administrations of Vienna and St. Pölten and Austrian expert organisations to exchange experience with Vinnytsia, Lviv and other Ukrainian cities in four areas:",
+    "projectAreas": [
+      "Urban climate resilience through smart green and blue infrastructure",
+      "Strategic green space planning",
+      "Efficient and effective green space maintenance",
+      "Approaches to public participation"
+    ],
+    "projectValues": "The project puts the values of the New European Bauhaus into practice by promoting sustainable, inclusive and climate-adaptive urban green infrastructure to improve the quality of the living environment.",
+    "projectIntegration": "Green4UKR supports Ukraine’s integration into the EU by helping municipalities incorporate the EU Nature Restoration Regulation and the EU Biodiversity Strategy into their procedures and strategies.",
     "library": "Explore the Knowledge Hub",
     "cities": "Project cities",
+    "cityNames": [
+      "Graz",
+      "Vinnytsia",
+      "Vienna",
+      "St. Pölten",
+      "Lviv",
+      "Zhytomyr"
+    ],
     "roles": {
       "PL": "Project Lead",
       "PP": "Project Partner (UA)",
       "KP": "Knowledge Partner",
       "FC": "Follower City (UA)"
     },
-    "upcoming": "Upcoming",
     "events": "Project events",
     "dates": [
       "1 Oct 2026",
@@ -192,41 +191,23 @@
       "The first workshop brought together Graz and Vinnytsia to discuss green and blue infrastructure.",
       "A study visit to Graz, Vienna and St. Pölten is planned for Ukrainian partner and follower cities."
     ],
-    "materials": "Workshop materials",
-    "partners": "Project partners",
-    "contacts": "Project contacts",
-    "lead": "Project Lead · City of Graz",
-    "expert": "Project Expert · NeboPole.Labs",
-    "support": "Supported by",
-    "funding": "Municipal Exchange Fund Austria–Ukraine (A4U)",
-    "cityNames": [
-      "Graz",
-      "Vinnytsia",
-      "Vienna",
-      "St. Pölten",
-      "Lviv",
-      "Zhytomyr"
-    ],
-    "expertName": "Anna Huskova",
-    "navigationHome": "Home",
-    "navigationLabel": "Main navigation",
-    "past": "Past event",
-    "eventMore": "Read more",
-    "eventClose": "Close event",
-    "eventPhoto": "{{title}} — photo {{number}}",
     "eventDetails": [
       "On 1 October 2026, the City of Graz (Austria) and the City of Vinnytsia (Ukraine) officially launched Green4UKR. Vinnytsia joined as the project’s main Ukrainian partner. Graz, together with the municipal administrations of Vienna and St. Pölten, began an exchange with Ukrainian cities on strategic green space planning, maintenance, urban climate and public participation.",
       "At the first hybrid workshop, Graz and Vinnytsia presented their approaches to developing green and blue infrastructure. The recordings and presentations are available in the Knowledge Hub."
     ],
-    "fundingDescription": "The A4U programme is implemented by KDZ – Centre for Public Administration Research and funded by the <ada>Austrian Development Agency</ada> (ADA) as part of International Partnerships Austria and the Austrian Association of Cities and Towns (AACT). A4U is part of <ulead>U-LEAD with Europe</ulead>, a multi-donor action of the EU and its member states Germany, Denmark, France, Austria, Poland and Slovenia.",
-    "projectSubtitle": "Austria–Ukraine municipal cooperation for urban climate resilience",
-    "projectAreas": [
-      "Urban climate resilience through smart green and blue infrastructure",
-      "Strategic green space planning",
-      "Efficient and effective green space maintenance",
-      "Approaches to public participation"
-    ],
-    "projectValues": "The project puts the values of the New European Bauhaus into practice by promoting sustainable, inclusive and climate-adaptive urban green infrastructure. It uses data analysis, new approaches to municipal governance, public participation and strategic spatial planning to help cities improve the quality of their green spaces and expand the area they cover. The project promotes spatial equity and democratic participation by involving residents in planning decisions and helping municipalities protect publicly owned green spaces with important microclimatic benefits, preserve valuable mature trees and make better use of maintenance budgets and staff time.",
-    "projectIntegration": "Green4UKR also supports Ukraine’s European integration by developing recommendations on how municipalities can reflect the EU Nature Restoration Regulation and the EU Biodiversity Strategy for 2030 in local procedures. These recommendations can also inform future changes to Ukrainian legislation."
+    "past": "Past event",
+    "upcoming": "Upcoming",
+    "eventMore": "Read more",
+    "eventClose": "Close event",
+    "eventPhoto": "{{title}} — photo {{number}}",
+    "materials": "Workshop materials",
+    "partners": "Project partners",
+    "contacts": "Project contacts",
+    "lead": "Project Lead · City of Graz",
+    "expertName": "Anna Huskova",
+    "expert": "Project Expert · NeboPole.Labs",
+    "support": "Supported by",
+    "funding": "Municipal Exchange Fund Austria–Ukraine (A4U)",
+    "fundingDescription": "The A4U programme is implemented by KDZ – Centre for Public Administration Research and funded by the <ada>Austrian Development Agency</ada> (ADA) as part of International Partnerships Austria and the Austrian Association of Cities and Towns (AACT). A4U is part of <ulead>U-LEAD with Europe</ulead>, a multi-donor action of the EU and its member states Germany, Denmark, France, Austria, Poland and Slovenia."
   }
 }

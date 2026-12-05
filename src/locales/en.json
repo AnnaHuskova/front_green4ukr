@@ -246,11 +246,30 @@
       }
     },
     "contacts": "Project contacts",
-    "lead": "Project Lead · City of Graz",
-    "expertName": "Anna Huskova",
-    "expert": "Project Expert · NeboPole.Labs",
+    "contactDetails": {
+      "christian": {
+        "name": "Christian Nussmueller",
+        "role": "Project Lead · Green4UKR",
+        "description": "Expert in strategic funding programmes and projects in the field of sustainable, cross-sectoral integrated urban development (EU and national).",
+        "organisation": "Executive Office for Urban Planning, Development and Construction | City of Graz"
+      },
+      "anna": {
+        "name": "Anna Huskova",
+        "role": "Project Expert · Green4UKR",
+        "description": "Expert in integrated urban development, urban climate resilience, policy advisor, multi-stakeholder and innovation processes.",
+        "organisation": "NeboPole.Labs: Ukrainian Laboratory of Urbanism"
+      }
+    },
     "support": "Supported by",
     "funding": "Municipal Exchange Fund Austria–Ukraine (A4U)",
-    "fundingDescription": "The A4U programme is implemented by KDZ – Centre for Public Administration Research and funded by the <ada>Austrian Development Agency</ada> (ADA) as part of International Partnerships Austria and the Austrian Association of Cities and Towns (AACT). A4U is part of <ulead>U-LEAD with Europe</ulead>, a multi-donor action of the EU and its member states Germany, Denmark, France, Austria, Poland and Slovenia."
-  }
+    "fundingDescription": "The A4U programme is implemented by <kdz>KDZ – Centre for Public Administration Research</kdz> and funded by the <ada>Austrian Development Agency</ada> (ADA) as part of International Partnerships Austria and the Austrian Association of Cities and Towns (AACT). A4U is part of <ulead>U-LEAD with Europe</ulead>, a multi-donor action of the EU and its member states Germany, Denmark, France, Austria, Poland and Slovenia."
+  },
+  "footer": {
+      "description": "Strategic urban green space development and climate resilience in Ukrainian municipalities.",
+      "programme": "Implemented within the Municipal Exchange Fund Austria–Ukraine (A4U).",
+      "navigation": "Footer links",
+      "privacyPolicy": "Privacy Policy",
+      "creditBefore": "Designed & developed",
+      "creditAfter": "with love by"
+    }
 }

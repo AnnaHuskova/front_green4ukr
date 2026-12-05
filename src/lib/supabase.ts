@@ -11,8 +11,3 @@ export const supabase = createClient(
   supabaseUrl,
   supabaseKey
 )
-
-supabase.auth.getSession().then(({ data, error }) => {
-  console.log('Supabase session:', data)
-  console.log('Supabase error:', error)
-})

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { ArrowRight, MapPin, X } from 'lucide-react'
+import { ArrowRight, MapPin, X, ExternalLink, ChevronDown, ChevronUp, } from 'lucide-react'
 
 import PartnerCard from '../components/home/PartnerCard'
+import ContactCard from '../components/home/ContactCard'
 
 const cities = [
   { en: 'Graz', role: 'PL', position: 'left-[21.2557%] top-[68.4432%]' },
@@ -31,13 +32,6 @@ const homeImages = import.meta.glob<string>(
   '../assets/home/*.{webp,png,jpg,jpeg,svg}',
   { eager: true, query: '?url', import: 'default' },
 )
-
-function homeImage(name: string) {
-  return Object.entries(homeImages).find(
-    ([path]) =>
-      path.slice(path.lastIndexOf('/') + 1).split('.')[0] === name
-  )?.[1]
-}
 
 const partners = [
   {
@@ -104,6 +98,7 @@ const panel = 'rounded-[14px] border border-brand-border bg-white p-5'
 
 export default function Home() {
   const { t } = useTranslation()
+  const [descriptionExpanded, setDescriptionExpanded] = useState(false)
 
   const [cityIndex, setCityIndex] = useState(0)
   const selectedCity = cities[cityIndex]
@@ -152,46 +147,102 @@ export default function Home() {
 
       {/* PROJECT DESCRIPTION */}
 
-      <section className="rounded-[14px] border border-brand-border bg-[#e8f2ee] px-4 py-6 text-brand-dark sm:px-10 sm:py-8">
+        <section className="rounded-[14px] border border-brand-border bg-[#e8f2ee] px-4 py-6 text-brand-dark sm:px-10 sm:py-8">
 
-        <h1 className="mb-3 text-[clamp(28px,4vw,46px)] font-bold">
-          Green4UKR
-        </h1>
+          <h1 className="mb-3 text-[clamp(28px,4vw,46px)] font-bold">
 
-        <h2 className="mb-3 text-xl font-semibold text-brand-primary">
-          {t('home.projectSubtitle')}
-        </h2>
+            <a
+              href="https://www.linkedin.com/groups/40614496/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 transition-colors hover:text-brand-primary"
+            >
+              Green4UKR
 
-        <p className="w-full text-base leading-relaxed sm:text-xl">
-          {descriptionParts[0]}
-          <strong>Green4UKR</strong>
-          {descriptionParts[1]}
-        </p>
+              <ExternalLink
+                size={22}
+                aria-hidden="true"
+              />
 
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed sm:text-lg">
-          {projectAreas.map(goal => (
-            <li key={goal}>{goal}</li>
-          ))}
-        </ul>
+            </a>
 
-        <p className="mt-4 text-base leading-relaxed sm:text-lg">
-          {t('home.projectValues')}
-        </p>
+          </h1>
 
-        <p className="mt-4 text-base leading-relaxed sm:text-lg">
-          {t('home.projectIntegration')}
-        </p>
+          <h2 className="mb-3 text-xl font-semibold text-brand-primary">
+            {t('home.projectSubtitle')}
+          </h2>
 
-        <a
-          href="#lectures"
-          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-dark px-4 py-2 font-semibold text-white hover:bg-brand-primary"
-        >
-          {t('home.library')}
-          <ArrowRight size={17} aria-hidden="true" />
-        </a>
+          <p className="w-full text-base leading-relaxed sm:text-xl">
+            {descriptionParts[0]}
+            <strong>Green4UKR</strong>
+            {descriptionParts[1]}
+          </p>
 
-      </section>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed sm:text-lg">
 
+            {projectAreas.map(goal => (
+              <li key={goal}>{goal}</li>
+            ))}
+
+          </ul>
+
+          {/* EXPANDABLE PROJECT DESCRIPTION */}
+
+          <div
+            id="project-description-details"
+            hidden={!descriptionExpanded}
+          >
+
+            <p className="mt-4 text-base leading-relaxed sm:text-lg">
+              {t('home.projectValues')}
+            </p>
+
+            <p className="mt-4 text-base leading-relaxed sm:text-lg">
+              {t('home.projectIntegration')}
+            </p>
+
+          </div>
+
+          {/* READ MORE / READ LESS */}
+
+          <div className="mt-4">
+
+            <button
+              type="button"
+              aria-expanded={descriptionExpanded}
+              aria-controls="project-description-details"
+              onClick={() => setDescriptionExpanded(previous => !previous)}
+              className="inline-flex items-center gap-2 font-semibold text-brand-primary hover:underline"
+            >
+
+              {descriptionExpanded
+                ? t('home.readLess')
+                : t('home.readMore')}
+
+              {descriptionExpanded ? (
+                <ChevronUp size={18} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={18} aria-hidden="true" />
+              )}
+
+            </button>
+
+          </div>
+
+          {/* KNOWLEDGE HUB */}
+
+          <a
+            href="#lectures"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-dark px-4 py-2 font-semibold text-white hover:bg-brand-primary"
+          >
+
+            {t('home.library')}
+
+            <ArrowRight size={17} aria-hidden="true" />
+
+          </a>
+
+        </section>
 
       {/* PROJECT CITIES */}
 
@@ -484,73 +535,59 @@ export default function Home() {
       </section>
 
 
-      {/* PROJECT CONTACTS */}
+   {/* PROJECT CONTACTS */}
 
-      <section>
+    <section>
 
-        <h2 className={heading}>
-          {t('home.contacts')}
-        </h2>
+      <h2 className={heading}>
+        {t('home.contacts')}
+      </h2>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
 
-          {[
-            {
-              name: 'Christian Nussmueller',
-              role: t('home.lead'),
-              email: 'christian.nussmueller@stadt.graz.at',
-            },
-            {
-              name: t('home.expertName'),
-              role: t('home.expert'),
-              email: 'nebopole@ukr.net',
-            },
-          ].map(contact => (
+        {[
+          {
+            id: 'christian',
+            photo: 'cn_photo.jfif',
+            email: 'christian.nussmueller@stadt.graz.at',
+            url: 'https://www.graz.at/',
+          },
+          {
+            id: 'anna',
+            photo: 'ah_photo.jpg',
+            email: 'nebopole@ukr.net',
+            url: undefined,
+          },
+        ].map(contact => (
 
-            <article
-              key={contact.email}
-              className={panel}
-            >
+          <ContactCard
+            key={contact.id}
+            id={contact.id}
+            photo={contact.photo}
+            email={contact.email}
+            url={contact.url}
+          />
 
-              <h3 className="font-semibold">
-                {contact.name}
-              </h3>
+        ))}
 
-              <p className="my-2 text-sm text-brand-muted">
-                {contact.role}
-              </p>
+      </div>
 
-              <a
-                href={'mailto:' + contact.email}
-                className="break-all text-brand-primary underline"
-              >
-                {contact.email}
-              </a>
-
-            </article>
-
-          ))}
-
-        </div>
-
-      </section>
+    </section>
 
 
       {/* PROJECT SUPPORT */}
 
-      <section className={panel}>
+<section className={panel}>
+
+  <div className="flex flex-col gap-6 md:flex-row md:items-center">
+
+      {/* SUPPORT DESCRIPTION */}
+
+      <div className="min-w-0 flex-1">
 
         <h2 className={heading}>
           {t('home.support')}
         </h2>
-
-        {homeImage('a4u') && (
-          <img
-            src={homeImage('a4u')}
-            alt=""
-            className="mb-3 max-h-16 max-w-full"
-          />
-        )}
 
         <a
           href="https://www.kdz.eu/en/municipalexchangea4u"
@@ -564,15 +601,21 @@ export default function Home() {
           <Trans
             i18nKey="home.fundingDescription"
             components={{
+              kdz: (
+                <a
+                  href="https://www.kdz.eu/en"
+                  className="font-semibold text-brand-primary underline"
+                />
+              ),
               ada: (
                 <a
-                  href="https://www.linkedin.com/company/austriandev/"
+                  href="https://www.entwicklung.at/en/"
                   className="font-semibold text-brand-primary underline"
                 />
               ),
               ulead: (
                 <a
-                  href="https://www.linkedin.com/company/uleadwitheurope/"
+                  href="https://www.u-lead.org.ua/"
                   className="font-semibold text-brand-primary underline"
                 />
               ),
@@ -581,7 +624,24 @@ export default function Home() {
 
         </p>
 
-      </section>
+      </div>
+
+      {/* A4U LOGO */}
+
+      <div className="flex w-full shrink-0 items-center justify-center md:w-56 lg:w-64">
+
+        <img
+          src={`${import.meta.env.BASE_URL}logos/partners/A4U_Logo.png`}
+          alt="Municipal Exchange Fund Austria–Ukraine (A4U)"
+          className="h-auto w-full max-w-64 object-contain"
+          loading="lazy"
+        />
+
+      </div>
+
+    </div>
+
+  </section>
 
     </div>
   )

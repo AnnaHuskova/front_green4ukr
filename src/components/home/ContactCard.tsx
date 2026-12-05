@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Mail } from 'lucide-react'
 
 interface ContactCardProps {
   id: string
@@ -65,10 +66,19 @@ export default function ContactCard({
 
           <a
             href={`mailto:${email}`}
-            className="mt-4 block break-all text-sm text-brand-primary underline"
-          >
-            {email}
-          </a>
+            className="mt-4 flex items-center gap-2 text-sm text-brand-primary"
+            >
+            <Mail
+                size={16}
+                strokeWidth={1.8}
+                className="shrink-0"
+                aria-hidden="true"
+            />
+
+            <span className="break-all underline underline-offset-2">
+                {email}
+            </span>
+            </a>
 
         </div>
 

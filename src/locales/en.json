@@ -159,6 +159,8 @@
     ],
     "projectValues": "The project puts the values of the New European Bauhaus into practice by promoting sustainable, inclusive and climate-adaptive urban green infrastructure to improve the quality of the living environment.",
     "projectIntegration": "Green4UKR supports Ukraine’s integration into the EU by helping municipalities incorporate the EU Nature Restoration Regulation and the EU Biodiversity Strategy into their procedures and strategies.",
+    "readMore": "Read more",
+    "readLess": "Read less",
     "library": "Explore the Knowledge Hub",
     "cities": "Project cities",
     "cityNames": [
@@ -269,7 +271,7 @@
       "programme": "Implemented within the Municipal Exchange Fund Austria–Ukraine (A4U).",
       "navigation": "Footer links",
       "privacyPolicy": "Privacy Policy",
-      "creditBefore": "Designed & developed",
-      "creditAfter": "with love by"
+      "creditBefore": "Designed & developed with",
+      "creditAfter": "by"
     }
 }

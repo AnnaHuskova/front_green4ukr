@@ -26,7 +26,7 @@ export default function Footer() {
 
           <nav
             aria-label={t('footer.navigation')}
-            className="flex flex-wrap items-center gap-5"
+            className="flex shrink-0 flex-col items-start gap-2"
           >
             <a
               href="https://www.linkedin.com/groups/40614496/"
@@ -70,9 +70,8 @@ export default function Footer() {
               className="text-brand-primary"
               aria-hidden="true"
             />
-
             <span>{t('footer.creditAfter')}</span>
-
+          
             <a
               href="https://www.linkedin.com/in/anna-huskova-nebopolelabs/"
               target="_blank"

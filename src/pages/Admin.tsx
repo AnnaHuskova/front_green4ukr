@@ -1,9 +1,12 @@
 import LecturesManager from '../components/admin/LecturesManager'
+import EventsManager from '../components/admin/EventsManager'
+
 
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useAuth } from '../contexts/AuthContext'
+
 
 import {
   getParticipants,
@@ -166,6 +169,7 @@ export default function Admin({ onExit }: AdminProps) {
           )}
 
           {activeSection === 'lectures' && <LecturesManager />}
+          {activeSection === 'events' && <EventsManager />}
 
           {activeSection === 'statistics' && (
             <div className="rounded-xl border border-[#dce5e3] bg-white p-6">

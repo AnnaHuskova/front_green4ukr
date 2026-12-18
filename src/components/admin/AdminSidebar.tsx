@@ -4,7 +4,9 @@ export type AdminSection =
   | 'overview'
   | 'participants'
   | 'lectures'
+  | 'events'
   | 'statistics'
+  
 
 interface AdminSidebarProps {
   activeSection: AdminSection
@@ -16,6 +18,7 @@ const sections: AdminSection[] = [
   'overview',
   'participants',
   'lectures',
+  'events',
   'statistics',
 ]
 

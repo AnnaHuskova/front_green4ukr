@@ -20,6 +20,7 @@ const cities = [
   { en: 'St. Pölten', role: 'KP', position: 'left-[21.7874%] top-[56.2032%]' },
   { en: 'Lviv', role: 'FC', position: 'left-[45.8046%] top-[38.5308%]' },
   { en: 'Zhytomyr', role: 'FC', position: 'left-[59.0249%] top-[34.0763%]' },
+  { en: 'Prague', role: 'KP', position: 'left-[18.35%] top-[36%]' },
 ] as const
 
 const roleColors = {

@@ -75,7 +75,7 @@ const partners = [
   },
   {
     id: 'stadtlabor',
-    logo: 'stadtlaborgraz.png',
+    logo: 'stadtlabor.png',
     url: 'https://stadtlaborgraz.at/',
   },
 ]

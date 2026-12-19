@@ -313,6 +313,21 @@
         "name": "StadtLABOR",
         "unit": "Innovationen für urbane Lebensqualität GmbH",
         "description": "Innovation Lab for Sustainable and Collaborative Urban Development. We are exploring ways to ensure that climate protection, resource conservation and innovation are given greater consideration in construction projects and in the development of sites, neighbourhoods and districts."
+      },
+     "lviv": {
+        "name": "City of Lviv",
+        "unit": "Lviv Bureau of European Integration, Department of Ecology and Natural Resources",
+        "description": ""
+      },
+      "zhytomyr": {
+        "name": "City of Zhytomyr",
+        "unit": "Department of Economic Development, Department of Ecology and Natural Resources, Municipal Enterprise “Zelenbud”",
+        "description": ""
+      },
+      "iprPrague": {
+        "name": "City of Prague",
+        "unit": "Prague Institute of Planning and Development (IPR)",
+        "description": ""
       }
     },
     "contacts": "Project contacts",

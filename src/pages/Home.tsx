@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import {
   ArrowRight,
-  MapPin,
   ExternalLink,
   ChevronDown,
   ChevronUp,
@@ -12,73 +11,9 @@ import PartnerCard from '../components/home/PartnerCard'
 import ContactCard from '../components/home/ContactCard'
 import HomeNavigation from '../components/home/HomeNavigation'
 import ProjectEvents from '../components/home/ProjectEvents'
+import ProjectCities from '../components/home/ProjectCities'
 
-const cities = [
-  { en: 'Graz', role: 'PL', position: 'left-[21.2557%] top-[68.4432%]' },
-  { en: 'Vinnytsia', role: 'PP', position: 'left-[58.4806%] top-[45.1030%]' },
-  { en: 'Vienna', role: 'KP', position: 'left-[23.9251%] top-[56.1655%]' },
-  { en: 'St. Pölten', role: 'KP', position: 'left-[21.7874%] top-[56.2032%]' },
-  { en: 'Lviv', role: 'FC', position: 'left-[45.8046%] top-[38.5308%]' },
-  { en: 'Zhytomyr', role: 'FC', position: 'left-[59.0249%] top-[34.0763%]' },
-  { en: 'Prague', role: 'KP', position: 'left-[18.35%] top-[36%]' },
-] as const
-
-const roleColors = {
-  PL: 'bg-[#123c3d]',
-  PP: 'bg-[#2058a1]',
-  KP: 'bg-[#216c45]',
-  FC: 'bg-[#a65319]',
-}
-
-const roleCodes = {
-  PL: 'PL',
-  PP: 'PP (UA)',
-  KP: 'KP',
-  FC: 'FC (UA)',
-}
-
-const partners = [
-  {
-    id: 'graz',
-    logo: 'graz.png',
-    url: 'https://www.graz.at/',
-  },
-  {
-    id: 'vinnytsia',
-    logo: 'vinnytsia.svg',
-    url: 'https://vmr.gov.ua/',
-  },
-  {
-    id: 'vienna',
-    logo: 'vienna.svg',
-    url: 'https://www.wien.gv.at/stadtplanung/strategische-landschaftsplanung',
-  },
-  {
-    id: 'stPoelten',
-    logo: 'st-poelten.avif',
-    url: 'https://www.st-poelten.at/gv-buergerservice/rathaus/abteilungen/ii-3-klimakoordinationsstelle',
-  },
-  {
-    id: 'aeeIntec',
-    logo: 'aee-intec.svg',
-    url: 'https://www.aee-intec.at/en/',
-  },
-  {
-    id: 'ait',
-    logo: 'ait.svg',
-    url: 'https://www.ait.ac.at/en/about-the-ait/center/center-for-innovation-systems-policy',
-  },
-  {
-    id: 'gruenstattgrau',
-    logo: 'gruenstattgrau.png',
-    url: 'https://gruenstattgrau.at/en/',
-  },
-  {
-    id: 'stadtlabor',
-    logo: 'stadtlabor.png',
-    url: 'https://stadtlaborgraz.at/',
-  },
-]
+import { partners } from '../data/partners'
 
 const heading = 'mb-4 text-2xl font-bold text-brand-dark'
 const panel = 'rounded-[14px] border border-brand-border bg-white p-5'
@@ -86,9 +21,6 @@ const panel = 'rounded-[14px] border border-brand-border bg-white p-5'
 export default function Home() {
   const { t } = useTranslation()
   const [descriptionExpanded, setDescriptionExpanded] = useState(false)
-
-  const [cityIndex, setCityIndex] = useState(0)
-  const selectedCity = cities[cityIndex]
 
   const descriptionParts = t('home.description').split('Green4UKR')
 
@@ -207,109 +139,7 @@ export default function Home() {
 
       {/* PROJECT CITIES */}
 
-      <section id="cities" className="scroll-mt-6">
-
-        <h2 className={heading}>
-          {t('home.cities')}
-        </h2>
-
-        <div className="overflow-hidden rounded-[14px] border border-brand-border bg-white">
-
-          <div className="relative aspect-[770/315]">
-
-            <img
-              src={
-                import.meta.env.BASE_URL +
-                'maps/green4ukr-project-map.svg'
-              }
-              alt=""
-              className="absolute inset-0 size-full"
-            />
-
-            {cities.map((city, index) => (
-              <button
-                key={city.en}
-                type="button"
-                aria-label={t(`home.cityNames.${index}`)}
-                title={t(`home.cityNames.${index}`)}
-                aria-pressed={index === cityIndex}
-                onClick={() => setCityIndex(index)}
-                className={`absolute z-10 grid size-4 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white text-white shadow aria-pressed:z-20 aria-pressed:ring-2 aria-pressed:ring-brand-dark sm:size-6 ${city.position} ${roleColors[city.role]}`}
-              >
-                <MapPin size={12} aria-hidden="true" />
-              </button>
-            ))}
-
-          </div>
-
-          <div className="p-4">
-
-            <div className="flex flex-wrap gap-2">
-
-              {cities.map((city, index) => (
-                <button
-                  key={city.en}
-                  type="button"
-                  aria-pressed={index === cityIndex}
-                  onClick={() => setCityIndex(index)}
-                  className="rounded-lg border border-brand-border px-3 py-2 text-sm aria-pressed:bg-brand-dark aria-pressed:text-white"
-                >
-
-                  <span
-                    aria-hidden="true"
-                    className={`mr-2 inline-block size-2.5 rounded-full ${roleColors[city.role]}`}
-                  />
-
-                  {t(`home.cityNames.${index}`)}
-
-                </button>
-              ))}
-
-            </div>
-
-            <p className="mt-3" aria-live="polite">
-              <strong>
-                {t(`home.cityNames.${cityIndex}`)}
-              </strong>
-              {' · '}
-              {roleCodes[selectedCity.role]}
-              {' · '}
-              {t(`home.roles.${selectedCity.role}`)}
-            </p>
-
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-brand-border pt-3 text-xs text-brand-dark">
-
-              {(Object.keys(roleColors) as Array<keyof typeof roleColors>).map(role => (
-                <li
-                  key={role}
-                  className="flex items-center gap-2"
-                >
-
-                  <span
-                    aria-hidden="true"
-                    className={`size-3 rounded-full ${roleColors[role]}`}
-                  />
-
-                  <span>
-                    <strong>{roleCodes[role]}</strong>
-                    {' · '}
-                    {t(`home.roles.${role}`)}
-                  </span>
-
-                </li>
-              ))}
-
-            </ul>
-
-          </div>
-
-        </div>
-
-        <p className="mt-2 text-xs text-brand-muted">
-          Natural Earth · World Atlas
-        </p>
-
-      </section>
+      <ProjectCities />
 
       {/* PROJECT EVENTS */}
 
@@ -433,7 +263,7 @@ export default function Home() {
 
           {/* A4U LOGO */}
 
-          <div className="flex w-full shrink-0 items-center justify-center md:w-56 md:shrink-0 lg:w-64">
+          <div className="flex w-full shrink-0 items-center justify-center md:flex-row md:w-56 md:shrink-0 lg:w-64">
 
             <img
               src={`${import.meta.env.BASE_URL}logos/partners/A4U_Logo.png`}

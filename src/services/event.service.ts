@@ -225,3 +225,33 @@ export async function deleteEventPhoto(
     )
   }
 }
+
+// Delete event with all associated photos
+
+export async function deleteEvent(
+  eventId: string
+): Promise<void> {
+  const { data: photos, error: photosError } = await supabase
+    .from('event_photos')
+    .select('id')
+    .eq('event_id', eventId)
+
+  if (photosError) throw photosError
+
+  // Delete associated photos from R2 and database
+
+  for (const photo of photos ?? []) {
+    await deleteEventPhoto(eventId, photo.id)
+  }
+
+  // Delete event from database
+
+  const { error } = await supabase
+    .from('events')
+    .delete()
+    .eq('id', eventId)
+    .select('id')
+    .single()
+
+  if (error) throw error
+}

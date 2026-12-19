@@ -12,6 +12,7 @@ import {
   getEventPhotoUrl,
   setEventCover,
   deleteEventPhoto,
+  deleteEvent,
 } from '../../services/event.service'
 
 import type {
@@ -69,7 +70,9 @@ export default function EventsManager() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
 
-  const busy = saving || uploading || photoSaving
+  const [deleting, setDeleting] = useState(false)
+
+  const busy = saving || uploading || photoSaving || deleting
 
   useEffect(() => {
     let active = true
@@ -158,8 +161,42 @@ export default function EventsManager() {
     setPhotos([])
     resetFiles()
     clearFeedback()
-  }
+  }async function handleDeleteEvent() {
+  if (!selectedId || busy) return
 
+  if (!window.confirm(tr('confirmDeleteEvent'))) return
+
+  clearFeedback()
+  setDeleting(true)
+
+  try {
+    await deleteEvent(selectedId)
+
+    setEvents(previous =>
+      previous.filter(event => event.id !== selectedId)
+    )
+
+    closeEditor()
+    setMessage('eventDeleted')
+  } catch (err) {
+    console.error(err)
+    setError('errors.deleteEvent')
+
+    try {
+      const updatedEvents = await getEvents()
+      setEvents(updatedEvents)
+
+      setPhotos(
+        updatedEvents.find(event => event.id === selectedId)
+          ?.event_photos ?? []
+      )
+    } catch (refreshError) {
+      console.error(refreshError)
+    }
+  } finally {
+    setDeleting(false)
+  }
+}
   async function handleSave(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     clearFeedback()
@@ -600,9 +637,11 @@ export default function EventsManager() {
                 {tr('publish')}
               </label>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+
                 <button
                   type="submit"
+                  disabled={busy}
                   className={buttonPrimary}
                 >
                   {tr(saving ? 'saving' : 'save')}
@@ -610,11 +649,26 @@ export default function EventsManager() {
 
                 <button
                   type="button"
+                  disabled={busy}
                   onClick={closeEditor}
                   className={buttonSecondary}
                 >
                   {tr('cancel')}
                 </button>
+
+                {selectedId && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={handleDeleteEvent}
+                    className="ml-auto inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
+                  >
+                    <Trash2 size={16} />
+
+                    {tr(deleting ? 'deletingEvent' : 'deleteEvent')}
+                  </button>
+                )}
+
               </div>
             </fieldset>
           </form>

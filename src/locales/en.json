@@ -121,12 +121,17 @@
       "photosUploaded": "Photos uploaded successfully",
       "photoSaved": "Photo details saved",
       "coverUpdated": "Cover photo updated",
+      "deleteEvent": "Delete event",
+      "deletingEvent": "Deleting...",
+      "confirmDeleteEvent": "Are you sure you want to permanently delete this event and all its photos?",
+      "eventDeleted": "Event deleted successfully",
       "errors": {
         "load": "Failed to load events.",
         "save": "Failed to save the event.",
         "upload": "Failed to upload photos.",
         "photo": "Failed to update the photo.",
-        "dates": "End date cannot precede start date."
+        "dates": "End date cannot precede start date.",
+        "deleteEvent": "Unable to delete event"
       }
     },
     "errors": {

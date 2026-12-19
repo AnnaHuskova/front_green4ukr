@@ -13,7 +13,7 @@
   --color-brand-soft: #eaf3ef;
   --color-brand-background: #f5f8f8;
 
-  --container-platform: 1320px;
+  --container-platform: 1600px;
 }
 
 @layer base {

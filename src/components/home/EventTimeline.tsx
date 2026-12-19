@@ -1,11 +1,13 @@
 import { useTranslation } from 'react-i18next'
+
 import { formatEventDates } from '../../lib/eventDates'
 import type { EventWithPhotos } from '../../types/event'
 
 interface EventTimelineProps {
-  events: EventWithPhotos[]
-  selectedId: string | null
-  onSelect: (id: string) => void
+  event: EventWithPhotos
+  highlighted?: boolean
+  onOpen: () => void
+  onHoverChange?: (hovered: boolean) => void
 }
 
 const eventColors = {
@@ -20,44 +22,67 @@ const eventColors = {
 }
 
 export default function EventTimeline({
-  events,
-  selectedId,
-  onSelect,
+  event,
+  highlighted = false,
+  onOpen,
+  onHoverChange,
 }: EventTimelineProps) {
   const { t, i18n } = useTranslation()
 
+  const colors = eventColors[event.status]
+
   return (
-    <ol className="flex overflow-x-auto px-2 pt-3">
-      {events.map((event) => (
-        <li
-          key={event.id}
-          className="relative min-w-32 flex-1 border-t-2 border-brand-border pt-2 text-center"
+    <div className="relative w-full border-t-2 border-brand-border pt-3">
+
+      {/* TIMELINE DOT */}
+
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute -top-2 left-1/2 size-3.5 -translate-x-1/2 rounded-full border-2 border-white transition-all duration-200 ${
+          colors.dot
+        } ${
+          highlighted
+            ? 'scale-150 ring-4 ring-brand-light'
+            : ''
+        }`}
+      />
+
+      {/* EVENT DATE AND STATUS */}
+
+      <button
+        type="button"
+        onClick={onOpen}
+        onMouseEnter={() => onHoverChange?.(true)}
+        onMouseLeave={() => onHoverChange?.(false)}
+        onFocus={() => onHoverChange?.(true)}
+        onBlur={() => onHoverChange?.(false)}
+        className={`flex min-h-20 w-full flex-col items-center justify-start gap-1 rounded-lg px-2 py-2 text-center transition-all duration-200 ${
+          highlighted
+            ? 'bg-brand-soft text-brand-primary'
+            : 'text-brand-dark'
+        }`}
+      >
+
+        <span
+          className={`text-sm font-semibold transition-colors duration-200 ${
+            highlighted ? 'underline' : ''
+          }`}
         >
-          <button
-            type="button"
-            aria-pressed={event.id === selectedId}
-            onClick={() => onSelect(event.id)}
-            className="min-h-12 w-full px-2 py-2 text-sm text-brand-dark aria-pressed:font-bold aria-pressed:underline"
-          >
-            <span
-              aria-hidden="true"
-              className={`absolute -top-2 left-1/2 size-3.5 -translate-x-1/2 rounded-full border-2 border-white ${eventColors[event.status].dot}`}
-            />
+          {formatEventDates(
+            event.start_date,
+            event.end_date,
+            i18n.resolvedLanguage ?? 'en',
+          )}
+        </span>
 
-            {formatEventDates(
-              event.start_date,
-              event.end_date,
-              i18n.resolvedLanguage ?? 'en',
-            )}
+        <span
+          className={`rounded-full px-2 py-0.5 text-xs ${colors.badge}`}
+        >
+          {t(`home.${event.status}`)}
+        </span>
 
-            <span
-              className={`mx-auto mt-1 block w-fit rounded-full px-2 py-0.5 text-xs ${eventColors[event.status].badge}`}
-            >
-              {t(`home.${event.status}`)}
-            </span>
-          </button>
-        </li>
-      ))}
-    </ol>
+      </button>
+
+    </div>
   )
 }

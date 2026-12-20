@@ -49,13 +49,13 @@ const cities = [
     position: 'left-[59.0249%] top-[34.0763%]',
     partnerIds: ['zhytomyr'],
   },
-  {
-    en: 'Prague',
-    country: 'CZ',
-    role: 'KP',
-    position: 'left-[18.35%] top-[36%]',
-    partnerIds: ['iprPrague'],
-  },
+//   {
+//     en: 'Prague',
+//     country: 'CZ',
+//     role: 'KP',
+//     position: 'left-[18.35%] top-[36%]',
+//     partnerIds: ['iprPrague'],
+//   },
 ] as const
 
 const roleColors = {

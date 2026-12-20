@@ -49,9 +49,9 @@ export const partners = [
     logo: 'zhytomyr.png',
     url: 'https://zt-rada.gov.ua/',
   },
-  {
-    id: 'iprPrague',
-    logo: 'ipr_praha.png',
-    url: 'https://iprpraha.cz/en/',
-  },
+//   {
+//     id: 'iprPrague',
+//     logo: 'ipr_praha.png',
+//     url: 'https://iprpraha.cz/en/',
+//   },
 ]

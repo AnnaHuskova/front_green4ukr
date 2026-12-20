@@ -54,6 +54,18 @@ export default function Footer() {
             >
               {t('footer.privacyPolicy')}
             </a>
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(
+                  new Event('open-cookie-settings')
+                )
+              }
+              className="text-left font-medium
+                        text-brand-primary hover:underline"
+            >
+              {t('cookies.settings')}
+            </button>
           </nav>
         </div>
 

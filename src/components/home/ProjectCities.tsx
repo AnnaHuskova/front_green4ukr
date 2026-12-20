@@ -75,7 +75,7 @@ const roleCodes = {
 const countries = {
   AT: { en: 'Austria', uk: 'Австрія' },
   UA: { en: 'Ukraine', uk: 'Україна' },
-  CZ: { en: 'Czechia', uk: 'Чехія' },
+//   CZ: { en: 'Czechia', uk: 'Чехія' },
 }
 
 export default function ProjectCities() {

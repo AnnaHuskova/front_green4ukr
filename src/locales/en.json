@@ -354,6 +354,89 @@
     "funding": "Municipal Exchange Fund Austria–Ukraine (A4U)",
     "fundingDescription": "The A4U programme is implemented by <kdz>KDZ – Centre for Public Administration Research</kdz> and funded by the <ada>Austrian Development Agency</ada> (ADA) as part of International Partnerships Austria and the Austrian Association of Cities and Towns (AACT). A4U is part of <ulead>U-LEAD with Europe</ulead>, a multi-donor action of the EU and its member states Germany, Denmark, France, Austria, Poland and Slovenia."
   },
+  "cookies": {
+    "title": "Cookie preferences",
+    "description": "We use essential cookies and local storage to ensure the platform functions correctly. With your consent, we also use Google Analytics to understand how the platform is used. You can change your preferences at any time.",
+    "accept": "Accept analytics",
+    "reject": "Reject analytics",
+    "settings": "Cookie settings"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: 20 December 2026",
+    "introduction": "This platform was developed within the framework of the Green4UKR initiative.",
+    "principle": "The protection of personal data and respect for users’ privacy are important principles of the Green4UKR platform.",
+    "googlePolicy": "Google Privacy Policy",
+    "cloudflarePolicy": "Cloudflare Privacy Policy",
+    "sections": [
+      {
+        "title": "Collection of personal data",
+        "paragraphs": [
+          "Registration on the Green4UKR platform is voluntary. When registering, users voluntarily provide their personal and professional information, including their full name, email address, organisation, department or unit, city and country.",
+          "The platform also collects information on the use of learning materials, including lecture views, viewing duration and presentation access."
+        ]
+      },
+      {
+        "title": "Purpose of data processing",
+        "paragraphs": [
+          "Personal data are processed for the following purposes:"
+        ],
+        "items": [
+          "Registration, authentication and administration of user accounts;",
+          "Verification of eligibility and provision of access to learning materials;",
+          "Monitoring and evaluation of the platform’s use;",
+          "Assessment of knowledge transfer and capacity-building activities;",
+          "Reporting on the implementation and outcomes of the Green4UKR project."
+        ]
+      },
+      {
+        "title": "Analytics and project reporting",
+        "paragraphs": [
+          "The platform uses internal analytics tools, Google Analytics 4 and Cloudflare Web Analytics to monitor and evaluate platform usage, geographical outreach, user engagement and the effectiveness of knowledge transfer activities.",
+          "Analytical data may include information on page views, visits, approximate geographical location, traffic sources, device and browser types, and interactions with platform content.",
+          "Google Analytics is activated only with the user's consent and may use cookies and browser identifiers to distinguish users and sessions. Cloudflare Web Analytics provides website usage and performance statistics without using analytics cookies.",
+          "Names, email addresses and other personal information provided during registration are not intentionally transmitted to Google Analytics.",
+          "Data on platform usage are anonymised and aggregated for analytical and project reporting purposes.",
+          "Reports provided to project partners, programme administrators and funding institutions contain aggregated statistical information and do not disclose information that allows individual users to be identified.",
+          "Further information on data processing by these service providers is available in their respective privacy policies:"
+        ]
+      },
+      {
+        "title": "Cookies and user consent",
+        "paragraphs": [
+          "The platform uses essential cookies and local storage to ensure its proper functioning, including user authentication and the storage of user preferences.",
+          "Optional analytics cookies are used only with the user's prior consent.",
+          "Users may accept or reject analytics cookies when accessing the platform and may change their preferences or withdraw their consent at any time through the Cookie settings available in the platform footer.",
+          "Refusal or withdrawal of consent to analytics cookies does not affect access to the platform or its functionality.",
+          "Upon withdrawal of consent, Google Analytics tracking is disabled and associated analytics cookies are removed from the user's browser where technically possible.",
+          "Withdrawal of consent does not affect the lawfulness of processing carried out before its withdrawal."
+        ]
+      },
+      {
+        "title": "Data storage and protection",
+        "paragraphs": [
+          "Personal data are retained for the duration of the Green4UKR project and the subsequent period of operation and maintenance of the platform, for as long as necessary for the purposes for which they were collected, or until the user requests their deletion, unless further retention is required by applicable law.",
+          "Access to personal data is restricted to authorised personnel responsible for platform administration. Technical service providers may process data to the extent necessary to ensure the platform’s operation, authentication, hosting, storage and analytics.",
+          "Personal data are not sold or used for commercial advertising purposes."
+        ]
+      },
+      {
+        "title": "User rights",
+        "paragraphs": [
+          "Users have the right to request access to, correction or deletion of their personal data, as well as restriction of processing, data portability, objection to processing and withdrawal of consent where applicable.",
+          "Users may request the deletion of their account and associated personal data at any time by sending an email to nebopole@ukr.net.",
+          "Previously anonymised and aggregated statistical information may be retained for project reporting purposes, provided that individual users can no longer be identified.",
+          "Users also have the right to lodge a complaint with the competent data protection supervisory authority."
+        ]
+      },
+      {
+        "title": "Contact",
+        "paragraphs": [
+          "For questions concerning personal data processing, privacy or the exercise of user rights, please contact:"
+        ]
+      }
+    ]
+  },
   "footer": {
       "description": "Strategic urban green space development and climate resilience in Ukrainian municipalities.",
       "programme": "Implemented within the Municipal Exchange Fund Austria–Ukraine (A4U).",

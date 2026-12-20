@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+Disallow: /pending-approval
+
+Sitemap: https://green4ukr.org/sitemap.xml
